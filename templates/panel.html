@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Administrador</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Panel Administrador</h1>
+
+<!-- FORMULARIO AGREGAR PRODUCTO -->
+
+<form action="/agregar" method="POST">
+
+<input type="text"
+name="nombre"
+placeholder="Nombre del producto"
+required>
+
+<input type="number"
+name="precio"
+placeholder="Precio"
+required>
+
+<input type="text"
+name="descripcion"
+placeholder="Descripción"
+required>
+
+<input type="text"
+name="categoria"
+placeholder="Categoría"
+required>
+
+<input type="text"
+name="imagen"
+placeholder="URL Imagen"
+required>
+
+<input type="number"
+name="stock"
+placeholder="Stock"
+required>
+
+<button type="submit">
+Agregar Producto
+</button>
+
+</form>
+
+<hr>
+
+<!-- PRODUCTOS -->
+
+<h2>Productos Guardados</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>ID</th>
+<th>Nombre</th>
+<th>Precio</th>
+<th>Descripción</th>
+<th>Categoría</th>
+<th>Stock</th>
+<th>Imagen</th>
+<th>Acciones</th>
+
+</tr>
+
+{% for p in productos %}
+
+<tr>
+
+<td>{{ p[0] }}</td>
+
+<td>{{ p[1] }}</td>
+
+<td>${{ p[2] }}</td>
+
+<td>{{ p[3] }}</td>
+
+<td>{{ p[4] }}</td>
+
+<td>{{ p[6] }}</td>
+
+<td>
+<img src="{{ p[5] }}"
+width="100">
+</td>
+
+<td>
+
+<a href="/editar/{{ p[0] }}">
+Editar
+</a>
+
+|
+
+<a href="/eliminar/{{ p[0] }}">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

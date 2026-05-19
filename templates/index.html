@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Ferretería GAMES</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<img
+<img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo Ferretería Games">
+alt="Logo"
+style="width:200px; border-radius:20px; margin:10px 0;">
+
+<p>Herramientas Profesionales</p>
+
+<button onclick="mostrarCarrito()">
+🛒 Ver Carrito
+</button>
+
+</header>
+
+<!-- BUSCADOR -->
+
+<div class="buscador">
+
+<form method="GET" action="/">
+
+<input
+type="text"
+name="busqueda"
+placeholder="Buscar productos...">
+
+<button type="submit">
+Buscar
+</button>
+
+<button
+type="button"
+onclick="window.location='/'">
+✖
+</button>
+
+</form>
+
+</div>
+
+<!-- BOTONES DE CATEGORÍAS -->
+
+<div class="categorias">
+
+<button onclick="filtrarProductos('todos')">
+Todos
+</button>
+
+<button onclick="filtrarProductos('Herramientas')">
+Herramientas
+</button>
+
+<button onclick="filtrarProductos('Eléctrico')">
+Eléctrico
+</button>
+
+<button onclick="filtrarProductos('Manual')">
+Manual
+</button>
+
+<button onclick="filtrarProductos('Seguridad')">
+Seguridad
+</button>
+
+<button onclick="filtrarProductos('Medición')">
+Medición
+</button>
+
+</div>
+
+<!-- CARRITO -->
+
+<div id="carrito">
+
+<h2>Carrito</h2>
+
+<div id="listaCarrito"></div>
+
+<h3>Total:
+<span id="total">$0</span>
+</h3>
+
+<button onclick="cerrarCarrito()">
+Cerrar
+</button>
+
+</div>
+
+<!-- PRODUCTOS -->
+
+<div class="container">
+
+{% for p in productos %}
+
+<div class="card"
+data-categoria="{{ p[4] }}">
+
+<img src="{{ p[5] }}" width="250">
+
+<div class="contenido">
+
+<h3>{{ p[1] }}</h3>
+
+<p class="precio">
+$ {{ p[2] }}
+</p>
+
+<p>{{ p[3] }}</p>
+
+<button
+onclick="agregarCarrito('{{ p[1] }}', '{{ p[2] }}', '{{ p[0] }}')">
+
+Agregar al carrito
+
+</button>
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-contenido">
+
+<img
+<img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo Ferretería Games">
+alt="Logo"
+style="width:70px; border-radius:15px; margin-bottom:10px;">
+
+<h2>Ferretería GAMES</h2>
+
+<p>
+Las mejores herramientas y productos
+para construcción y reparación.
+</p>
+
+<p>
+📍 Agua Prieta, Sonora, México
+</p>
+
+<p>
+📞 Teléfono: 633-124-7077
+</p>
+
+<p>
+✉️ Correo:
+ferreteriagames@gmail.com
+</p>
+
+<p>
+⏰ Horario:
+Lunes a Sábado
+8:00 AM - 7:00 PM
+</p>
+
+</div>
+
+</footer>
