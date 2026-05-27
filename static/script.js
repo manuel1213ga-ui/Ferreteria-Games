@@ -125,3 +125,24 @@ function filtrarProductos(categoria){
     });
 
 }
+
+// PROCESAR COMPRA
+
+function procesarCompra(){
+
+    if(carrito.length === 0){
+        alert("Tu carrito está vacío. ¡Añade algunos productos primero!");
+        return;
+    }
+
+    alert("¡Muchas gracias por tu compra en Ferretería GAMES!\nTu pedido se ha procesado con éxito.");
+
+    // Limpiamos el carrito ya que la compra fue realizada
+    carrito = [];
+    total = 0;
+
+    // Actualizamos la pantalla y cerramos el menú del carrito
+    actualizarCarrito();
+    cerrarCarrito();
+
+}

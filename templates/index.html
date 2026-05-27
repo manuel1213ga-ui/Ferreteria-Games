@@ -16,10 +16,8 @@ href="{{ url_for('static', filename='style.css') }}">
 
 <header>
 
-<img
-<img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo Ferretería Games">
-alt="Logo"
-style="width:200px; border-radius:20px; margin:10px 0;">
+
+<img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo Ferretería Games" style="width: 150px; height: auto;">
 
 <p>Herramientas Profesionales</p>
 
@@ -28,8 +26,6 @@ style="width:200px; border-radius:20px; margin:10px 0;">
 </button>
 
 </header>
-
-<!-- BUSCADOR -->
 
 <div class="buscador">
 
@@ -53,8 +49,6 @@ onclick="window.location='/'">
 </form>
 
 </div>
-
-<!-- BOTONES DE CATEGORÍAS -->
 
 <div class="categorias">
 
@@ -84,8 +78,6 @@ Medición
 
 </div>
 
-<!-- CARRITO -->
-
 <div id="carrito">
 
 <h2>Carrito</h2>
@@ -96,13 +88,15 @@ Medición
 <span id="total">$0</span>
 </h3>
 
+<button onclick="procesarCompra()" style="background-color: #28a745; color: white; padding: 10px; margin-bottom: 10px; border: none; cursor: pointer; width: 100%; font-weight: bold;">
+✅ Finalizar Compra
+</button>
+
 <button onclick="cerrarCarrito()">
 Cerrar
 </button>
 
 </div>
-
-<!-- PRODUCTOS -->
 
 <div class="container">
 
@@ -139,16 +133,11 @@ Agregar al carrito
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 
-<!-- FOOTER -->
-
 <footer>
 
 <div class="footer-contenido">
 
-<img
-<img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo Ferretería Games">
-alt="Logo"
-style="width:70px; border-radius:15px; margin-bottom:10px;">
+<img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo Ferretería Games" style="width: 150px; height: auto;">
 
 <h2>Ferretería GAMES</h2>
 
